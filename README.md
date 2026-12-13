@@ -1,6 +1,6 @@
 # Scalery
 
-See what ads your competitors run on Facebook and Instagram, break down their hooks and concepts, follow their web funnels, and generate videos, images and audio.
+See what Facebook and Instagram ads competitors run and what works in a niche, then make videos and images from it.
 
 Scalery is a remote MCP server. Your agent signs in with your Scalery account in the browser: there is no key to paste.
 

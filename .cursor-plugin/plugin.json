@@ -1,7 +1,7 @@
 {
   "name": "scalery",
   "version": "1.0.0",
-  "description": "See what ads your competitors run on Facebook and Instagram, break down their hooks and concepts, follow their web funnels, and generate videos, images and audio.",
+  "description": "See what Facebook and Instagram ads competitors run and what works in a niche, then make videos and images from it.",
   "author": {
     "name": "Scalery",
     "email": "team@scalery.ai"
@@ -10,21 +10,23 @@
   "repository": "https://github.com/scalery-ai/scalery-mcp",
   "license": "MIT",
   "keywords": [
-    "scalery",
-    "meta ad library",
-    "facebook ad library",
     "facebook ads",
     "instagram ads",
+    "meta ad library",
+    "facebook ad library",
     "competitor ads",
     "ad spy",
+    "winning ads",
     "ad creatives",
     "hooks",
     "web funnels",
     "paywall",
     "ai video",
     "text to video",
-    "image generation",
-    "mcp"
+    "kling",
+    "veo",
+    "elevenlabs",
+    "scalery"
   ],
   "logo": "assets/logo.png",
   "skills": "skills"
