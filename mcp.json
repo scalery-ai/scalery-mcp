@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "scalery": {
+      "type": "http",
+      "url": "https://api.scalery.ai/v1/mcp"
+    }
+  }
+}

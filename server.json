@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.scalery/scalery",
+  "title": "Scalery",
+  "description": "Competitors’ Facebook and Instagram ads, hooks, funnels, and video, image and audio generation.",
+  "version": "1.0.0",
+  "websiteUrl": "https://scalery.ai",
+  "repository": {
+    "url": "https://github.com/scalery-ai/scalery-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://scalery.ai/mcp-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.scalery.ai/v1/mcp"
+    }
+  ]
+}

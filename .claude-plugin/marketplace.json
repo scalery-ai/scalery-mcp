@@ -1,0 +1,38 @@
+{
+  "name": "scalery",
+  "owner": {
+    "name": "Scalery",
+    "email": "team@scalery.ai"
+  },
+  "description": "Scalery for Claude Code: competitors’ Facebook and Instagram ads, and video, image and audio generation.",
+  "plugins": [
+    {
+      "name": "scalery",
+      "source": "./",
+      "description": "See what ads your competitors run on Facebook and Instagram, break down their hooks and concepts, follow their web funnels, and generate videos, images and audio.",
+      "author": {
+        "name": "Scalery"
+      },
+      "homepage": "https://scalery.ai",
+      "repository": "https://github.com/scalery-ai/scalery-mcp",
+      "license": "MIT",
+      "keywords": [
+        "scalery",
+        "meta ad library",
+        "facebook ad library",
+        "facebook ads",
+        "instagram ads",
+        "competitor ads",
+        "ad spy",
+        "ad creatives",
+        "hooks",
+        "web funnels",
+        "paywall",
+        "ai video",
+        "text to video",
+        "image generation",
+        "mcp"
+      ]
+    }
+  ]
+}
