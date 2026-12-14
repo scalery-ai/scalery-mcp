@@ -4,12 +4,12 @@
     "name": "Scalery",
     "email": "team@scalery.ai"
   },
-  "description": "Scalery for Claude Code: competitors’ Facebook and Instagram ads, and video, image and audio generation.",
+  "description": "Scalery for Claude Code: see which ads work for your competitors and generate new creatives to test.",
   "plugins": [
     {
       "name": "scalery",
       "source": "./",
-      "description": "See what Facebook and Instagram ads competitors run and what works in a niche, then make videos and images from it.",
+      "description": "One API to see which ads work for your competitors, decide what to scale, and generate new creatives to test.",
       "author": {
         "name": "Scalery"
       },

@@ -1,5 +1,5 @@
 ---
-name: scalery-media-api
+name: scalery
 description: Research competitors' Meta ads, brands and funnels, and generate videos, images and audio, with Scalery's API (https://api.scalery.ai/v1). Use when asked to study a brand's or a market's ads, or to make a video, image, voice-over or music with Scalery, or to call its REST API or MCP server.
 ---
 
@@ -10,6 +10,7 @@ One key for competitors' Meta ads, brands, market and funnels, the live Facebook
 - REST: https://api.scalery.ai/v1, with `Authorization: Bearer $SCALERY_KEY`. Every endpoint: https://api.scalery.ai/v1/openapi.json
 - MCP: https://api.scalery.ai/v1/mcp (sign in with OAuth, or send the key as a Bearer token)
 - Keys: https://scalery.ai/api/keys · credits: https://scalery.ai/api/billing · every call, refused ones too: https://scalery.ai/api/requests
+- A model's settings, prices and a request that runs it: its `docs` link in GET https://api.scalery.ai/v1/models, such as https://scalery.ai/models/kling-4.0.md
 
 ## Set up
 
@@ -33,12 +34,18 @@ Then ask your user to approve the sign-in, and call a tool once to finish: https
 3. Give settings as the model names them in GET /v1/models (seconds, aspect, voice, options.params). A job that gives a param runs only on a seller that sends it; leave out what your recipe does not set.
 4. A model in GET /v1/models with retires_at stops taking jobs then: move to its replacement before that date. A retired model answers 410 model_retired with the model to use instead.
 5. Send an Idempotency-Key with every POST /v1/jobs, so a retry after a timeout never starts and pays for a second job.
-6. Poll GET /v1/jobs/{id}?wait=45 until status is succeeded, failed, rejected or expired. A failed job is never charged.
-7. Start a failed job again only when its error.retryable is true, with a new Idempotency-Key (the same one answers the failed job); otherwise change the request or tell your user.
-8. On 402 insufficient_credits, stop and give your user error.top_up_url: only a person can pay. Do not retry until they say they added credits.
-9. On 403 api_key_expired, stop and tell your user: a teammate creates a new key on the API page. Do not retry with the same key.
-10. On 429, the team hit a spend limit it set; tell your user, do not retry in a loop.
-11. Quote error.request_id when you report a problem.
+6. Set max_cost on a job to the most your user agreed to pay: one that costs more answers 422 max_cost_exceeded with its price and charges nothing. Ask your user before you raise it.
+7. Poll GET /v1/jobs/{id}?wait=45 until status is succeeded, failed, rejected or expired. A failed job is never charged.
+8. Start a failed job again only when its error.retryable is true, with a new Idempotency-Key (the same one answers the failed job); otherwise change the request or tell your user.
+9. On 402 insufficient_credits, stop and give your user error.top_up_url: only a person can pay. Do not retry until they say they added credits.
+10. On 402 key_limit_reached or agent_limit_reached, or 429 daily_limit_reached or monthly_limit_reached, a spend limit your team set would be passed: stop and tell your user, who can raise it. Do not retry.
+11. On 429 daily_cap_reached, Scalery's media generation is at its daily capacity: try again after midnight UTC.
+12. On 429 monthly_allowance_low, the research read would return more new records than the workspace's credits left: ask for fewer, as error.message says.
+13. On 429 monthly_allowance_used, the workspace's monthly research credits are used up and nothing buys more: stop and tell your user the day they renew, from error.message.
+14. On 429 rate_limited, wait the retry-after header's seconds, then try again.
+15. A research read that answers 202 with status collecting is still being prepared: call it again after the retry-after header's seconds.
+16. On 403 api_key_expired, stop and tell your user: a teammate creates a new key on the API page. Do not retry with the same key.
+17. Quote error.request_id when you report a problem.
 
 ## Make a video
 
@@ -75,8 +82,6 @@ Each research call is a POST with a JSON body, except GET https://api.scalery.ai
 ```bash
 curl -s https://api.scalery.ai/v1/brands/search -H "Authorization: Bearer $SCALERY_KEY" -H 'Content-Type: application/json' -d '{"search":"calm"}'
 ```
-
-A 202 with `"status":"collecting"` means Scalery is still collecting that brand's ads: call again after the `retry-after` seconds.
 
 ## Check videos
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.scalery/scalery",
-  "title": "Scalery",
-  "description": "Competitors’ Facebook and Instagram ads, hooks, funnels, and video, image and audio generation.",
+  "title": "Scalery: See Competitor Ads, Generate Creatives",
+  "description": "See which ads work for your competitors, decide what to scale, and generate new creatives to test.",
   "version": "1.0.0",
   "websiteUrl": "https://scalery.ai",
   "repository": {
