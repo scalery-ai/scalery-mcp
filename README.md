@@ -23,12 +23,6 @@ Or add the server alone: `claude mcp add --transport http scalery https://api.sc
 
 **Codex**: `codex mcp add scalery --url https://api.scalery.ai/v1/mcp`
 
-**Every coding agent on your computer at once** (Claude Code, Codex, Cursor, VS Code, Gemini CLI, opencode, Windsurf):
-
-```sh
-curl -fsSL https://scalery.ai/mcp/install.sh | sh
-```
-
 **Claude, ChatGPT, Gemini, Grok and others**: add a custom connector with the URL `https://api.scalery.ai/v1/mcp`.
 
 ## What is in this repository
@@ -39,9 +33,13 @@ curl -fsSL https://scalery.ai/mcp/install.sh | sh
 - `server.json`: the entry in the official MCP Registry
 - `skills/scalery/SKILL.md`: how an agent sets up and uses Scalery
 
+## Data
+
+Scalery's server receives the tool calls your agent makes, to answer them. Its two feedback tools send a short description of the task, without personal details, and what worked or was missing; we use them to improve Scalery. See the [privacy policy](https://scalery.ai/privacy).
+
 ## Support
 
-team@scalery.ai · [Privacy](https://scalery.ai/privacy) · [Terms](https://scalery.ai/terms)
+support@scalery.ai · [Privacy](https://scalery.ai/privacy) · [Terms](https://scalery.ai/terms)
 
 ## License
 
