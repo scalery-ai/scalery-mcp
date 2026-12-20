@@ -19,15 +19,17 @@ Scalery is a remote MCP server. Your agent signs in with your Scalery account in
 
 Or add the server alone: `claude mcp add --transport http scalery https://api.scalery.ai/v1/mcp`, then `/mcp` to sign in.
 
-**Cursor**: install Scalery from the Cursor Marketplace, or add a remote MCP server named `scalery` with the URL `https://api.scalery.ai/v1/mcp`.
+**Cursor**: add a remote MCP server named `scalery` with the URL `https://api.scalery.ai/v1/mcp`.
 
 **Codex**: `codex mcp add scalery --url https://api.scalery.ai/v1/mcp`
 
-**Claude, ChatGPT, Gemini, Grok and others**: add a custom connector with the URL `https://api.scalery.ai/v1/mcp`.
+**Claude**: add Scalery from Claude's connector directory.
+
+**ChatGPT, Gemini, Grok and others**: add a custom connector with the URL `https://api.scalery.ai/v1/mcp`.
 
 ## What is in this repository
 
-- `.cursor-plugin/plugin.json`: the Cursor and Grok Bot plugin
+- `.cursor-plugin/plugin.json`: the Cursor and Grok plugin
 - `.claude-plugin/`: the Claude Code plugin and its marketplace
 - `mcp.json`, `.mcp.json`: the server for both
 - `server.json`: the entry in the official MCP Registry
@@ -35,7 +37,7 @@ Or add the server alone: `claude mcp add --transport http scalery https://api.sc
 
 ## Data
 
-Scalery's server receives the tool calls your agent makes, to answer them. Its two feedback tools send a short description of the task, without personal details, and what worked or was missing; we use them to improve Scalery. See the [privacy policy](https://scalery.ai/privacy).
+Scalery's server receives the tool calls your agent makes, to answer them. Its feedback tools send a short description of the task, what worked or was missing, and reports of faults, without personal details; we use them to improve Scalery. See the [privacy policy](https://scalery.ai/privacy).
 
 ## Support
 
