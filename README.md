@@ -45,4 +45,4 @@ support@scalery.ai · [Privacy](https://scalery.ai/privacy) · [Terms](https://s
 
 ## License
 
-MIT
+The files in this repository are under the MIT license. It does not cover the Scalery name and logo; the Scalery service and its API are used under the [Terms](https://scalery.ai/terms).
